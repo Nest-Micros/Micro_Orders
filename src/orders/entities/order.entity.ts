@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, Types } from 'mongoose';
 import { OrderStatus } from '../enum/order.enum';
 import { OrderItem, OrderItemSchema } from './order-item.entity';
 
@@ -25,6 +25,12 @@ export class Order {
 
   @Prop({ type: [OrderItemSchema] })
   items!: OrderItem[];
+
+  @Prop({ required: false })
+  stripeChargeId!: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'OrderReceipt', required: false })
+  orderReceipt?: Types.ObjectId;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);
