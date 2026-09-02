@@ -5,7 +5,7 @@ import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 export class OrderItem {
 
     @Prop({ required: true })
-    productId!: number;
+    productId!: string;
 
     @Prop({ required: true })
     quantity!: number;
